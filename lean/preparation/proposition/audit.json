@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal sides are included by the weak comparison. Zero produces an empty open interval, and the absent longer endpoint admits one infinite side.",
+      "clause": "domain",
+      "conclusion": "Every ordered pair of allowed side lengths is represented by these parameters and yields the appropriate rectangle for the required trace-class estimate.",
+      "definitions": "The shorter length is the minimum of the original lengths. The optional longer interval is an open bounded interval in the finite case and the open positive half-line in the infinite case.",
+      "dependencies": "The two intervals are the standard Mathlib open interval and open ray on the reals. The length order and branch selection use only the option and Boolean types.",
+      "hypotheses": "The implications require strict positivity of the shift and nonnegativity of the shorter length. The finite branch requires that the longer length be at least as large.",
+      "nonvacuity": "Taking shift one and side lengths one and two meets the hypotheses, and either orientation then specifies a distinct ordered pair.",
+      "quantifiers": "The frozen proposition ranges over every positive shift, every finite nonnegative shorter length, and both orders of the input and output lengths.",
+      "scope_and_credit": "The opening model and first checklist item of the issue give the side conventions. The later written answer by Loning spells out the extended lengths and the finite-shorter-side case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty interval has zero square-integrable space, so an empty input or output gives zero pairing. With one infinite side the common space still represents the same restriction and extension.",
+      "clause": "spaces-and-pairing",
+      "conclusion": "The pairing specifies the weak integral operator and determines it uniquely, since equality of all inner products with test vectors determines every output vector.",
+      "definitions": "The complex inner product is linear in the operator output, and the pointwise star conjugates the test vector. Input restriction and output extension realize the interval spaces on the real line.",
+      "dependencies": "Complex Lebesgue spaces, continuous linear maps, inner products and Lebesgue integration are supplied by Mathlib. Restriction and zero extension preserve the nonzero singular values.",
+      "hypotheses": "The operator is continuous and complex linear. The source uses Lebesgue measure and the indicator support keeps each interval open at its finite endpoints.",
+      "nonvacuity": "Nonempty bounded subintervals admit square-integrable test functions of bounded support. The positive shift and finite shorter length give a square-integrable kernel in the written model.",
+      "quantifiers": "The matrix coefficient identity holds for all pairs of input and test vectors on the common complex Lebesgue square-integrable space.",
+      "scope_and_credit": "The original question specifies the input and output spaces, and the Model section of Loning’s written answer gives the same zero-extension and inner-product conventions explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indicators vanish at every finite endpoint, which is Lebesgue null, and an empty side makes the entire kernel zero. An infinite side uses an open ray.",
+      "clause": "kernel",
+      "conclusion": "The kernel represents the integral map from the right interval to the left interval and changes only the ambient representation through restriction and extension.",
+      "definitions": "On the rectangle it is the inverse of the positive real shift minus the imaginary unit times the sum of the output and input coordinates. The double indicator gives zero elsewhere.",
+      "dependencies": "The definition uses set indicators and arithmetic in the complex numbers. The use of Lebesgue measure makes either convention at finite endpoints equivalent.",
+      "hypotheses": "The shift is strictly positive, hence the real part of the denominator is positive. The two intervals are the allowed finite or half-line intervals of the model.",
+      "nonvacuity": "For a positive shift and two positive side lengths the denominator is nonzero throughout an open rectangle of positive measure.",
+      "quantifiers": "The scalar kernel is evaluated on every real output coordinate and every real input coordinate, with an indicator for each of the two open intervals.",
+      "scope_and_credit": "Loning’s opening paragraph specifies the kernel and its right-to-left operator direction. The written Model section gives the same scalar formula and zero-extension convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero operator each sum is zero. The same variational definition applies on the common real-line space when the longer interval is infinite.",
+      "clause": "full-trace-norm",
+      "conclusion": "The supremum agrees with the sum of singular values of the trace-class operator. There is no rescaling by a cut factor or by the number of blocks.",
+      "definitions": "Boundedness above of the sums gives trace class. Their real supremum is the full trace norm by the variational characterization via absolute matrix coefficients.",
+      "dependencies": "This correspondence uses the standard operator trace-norm characterization by finite orthonormal families. The Lean statement encodes it with a real upper bound and a supremum.",
+      "hypotheses": "The matrix coefficient pairs each input with a test output for the same bounded operator. Trace class ensures the set has a finite upper bound, and the empty family gives a sum of zero.",
+      "nonvacuity": "The zero-length family supplies a real value in the set, and finite orthonormal families of positive length also exist in the common complex Hilbert space.",
+      "quantifiers": "The set includes sums over every finite length and over every pair of independently chosen orthonormal families of that length.",
+      "scope_and_credit": "The original issue calls for the full trace norm of one corner. Loning’s written Model identifies it as the sum of singular values, with separate normalization for a binary cut.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero shorter length admits the zero operator. A finite shorter length and infinite longer side still meet the two allowed support and length conditions.",
+      "clause": "trace-class",
+      "conclusion": "Existence, the representation identity and the trace-class condition apply to one and the same witness, whose full trace norm is used in the bound.",
+      "definitions": "Representation requires equality of the specified kernel pairing and the operator pairing for all vectors. Trace class requires boundedness of the finite orthonormal matrix coefficient sums.",
+      "dependencies": "The written proof establishes trace class via a trace-norm integrable family of rank-one kernels. Its majorant covers a longer side extending to infinity.",
+      "hypotheses": "The supplied operator represents the same positive-shift corner, with a finite shorter length and a finite or infinite longer length in either orientation.",
+      "nonvacuity": "An arbitrary trace-class operator does not satisfy the representation identity. The operator paired against all test vectors is determined by the specific corner kernel.",
+      "quantifiers": "For every allowed shift, shorter length, longer interval and orientation, the conclusion supplies a bounded complex-linear operator on the common Hilbert space.",
+      "scope_and_credit": "Trace class makes the finite full trace norm in the first checklist item meaningful. Loning explicitly includes it in the first theorem paragraph of the subsequent written proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty short interval both terms vanish. Equal finite sides are allowed, and the open half-line parameter gives the bound on the actual infinite-side operator.",
+      "clause": "uniform-logarithmic-bound",
+      "conclusion": "The same constant bounds the absolute difference, giving upper and lower estimates simultaneously for the trace-class witness of each permitted corner.",
+      "definitions": "The comparison value is half the natural logarithm of one plus twice the shorter length divided by the shift. The absolute value surrounds the difference from the full trace norm.",
+      "dependencies": "The written proof combines the common-square logarithmic comparison, projection contraction and a uniform tail bound. It supplies the sum of the square roots of two and pi as a valid constant.",
+      "hypotheses": "The shift is strictly positive and the shorter length is finite and nonnegative, so the logarithm has a positive argument. All permitted longer intervals and both orientations are included.",
+      "nonvacuity": "The quantifier order prevents choosing a bound separately for each corner. Both positive side lengths and arbitrarily large longer intervals occur within the hypotheses.",
+      "quantifiers": "A single nonnegative real constant is chosen before the shift, shorter length, optional longer length and orientation. A representing operator can depend on those parameters.",
+      "scope_and_credit": "The claim is the bounded difference of the first checklist item attributed to Loning. The estimate at the half-line is included. Convergence of finite truncations is the related half-line question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "353cad9f8076252f9cbd30668924af485adcd3ddfef5a5c626eb7c65eae588da",
+  "repository": "lean4human/L4H-20261212-090527-9A81-RectangularCauchyCornerUniformLogarithmicLaw",
+  "reviewer_operation": "site-review-Wl9cPTzIx5BXyADbLkV7KTNJl_NJgJ5F27Cn_gUfxeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening model and first checklist item of issue 10057 give the kernel and the uniform comparison with half the natural logarithm, explicitly including the half-line when the shorter side is finite. The Model and Theorem of the subsequent written answer specify the nonnegative extended lengths, the zero case and trace class. The six anchored clauses account for the ordered rectangle, weak integral representation, full trace norm, trace-class existence and the two-sided bound with one absolute constant. The recorded half-line truncation result is a separate conclusion about convergence, whereas this frozen proposition includes the bound on the limiting corner. The thin-side question and the endpoint normalization each have an explicit separate instruction in the issue.",
+  "source_digest": "eacf06da377cc49e5ae5f0e37d64447aef4b604c89bd677ac841e84181e83c28",
+  "target_id": "proposition"
+}
