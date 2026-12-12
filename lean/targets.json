@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090527-9A81-RectangularCauchyCornerUniformLogarithmicLaw",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the corner is trace class and that there is an absolute constant $C\\ge 0$ such that\n$$\\left|\\|C_{a,L,R}\\|_1-\\tfrac12\\log(1+2m/a)\\right|\\le C$$\nuniformly in the shift and both side lengths, including $M=\\infty$.",
+          "title": "Uniform logarithmic trace-norm law for rectangular Cauchy corners",
+          "value": "It controls the full norm of a cell-edge corner solely through the shorter length up to an absolute additive bound."
+        },
+        "zh": {
+          "statement": "证明该角算子属于迹类，且存在绝对常数 $C\\ge 0$，使\n$$\\left|\\|C_{a,L,R}\\|_1-\\tfrac12\\log(1+2m/a)\\right|\\le C$$\n对移位和两条边长一致成立，包括 $M=\\infty$。",
+          "title": "矩形柯西角算子的迹范数一致对数律",
+          "value": "它以绝对加性误差，用短边长度控制格边角算子的完整迹范数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "First checklist item, uniform bounded difference for unequal sides. 核对清单第一项，长短边不等时的一致有界差。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the proof subsections on dilation and transpose, the rotated integral, and square compression. The comparison and tail bounds give the stated uniform constant. loning 在同一议题的后续评论中给出了书面证明。定理及证明中的伸缩与转置、旋转积分、方形与压缩三节。方形比较与尾项估计给出所列一致常数。",
+        "revision": "40fda8d964c50f23fb78d857618116c2be31ec5a",
+        "sha256": "eacf06da377cc49e5ae5f0e37d64447aef4b604c89bd677ac841e84181e83c28"
+      },
+      "state": "preparing",
+      "target_digest": "41544e8ec14c9c535c3d72076bc1190ba01aa41189105d572b367823c6104174"
+    }
+  }
 }
