@@ -8,7 +8,7 @@ noncomputable section
 
 namespace CornerKernel
 
-local notation "vol" => (volume : Measure ℝ)
+private abbrev vol : Measure ℝ := volume
 
 theorem represents (K : ℝ × ℝ → ℂ) (hK : MemLp K 2 (Measure.prod vol vol)) :
     cauchyRepresents (fun x y => K (x, y)) (integralKernelOp vol K hK) := by
