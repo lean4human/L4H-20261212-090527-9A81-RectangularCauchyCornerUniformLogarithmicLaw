@@ -24,6 +24,30 @@
           "value": "它以绝对加性误差，用短边长度控制格边角算子的完整迹范数。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty short interval gives the zero operator, equal positive lengths give the common square, and either interval can be the positive half-line when the other has finite length.",
+        "correspondence": {
+          "conclusion": "One nonnegative real constant bounds the absolute deviation of the full trace norm from the prescribed natural logarithm for every permitted corner, with a trace-class operator representing each such kernel.",
+          "correspondence": "The shorter real length, optional longer real length, and orientation Boolean encode the original ordered side pair. The matrix coefficient identity and finite orthonormal sums express the zero-extended operator and its full trace norm.",
+          "definitions": "Both texts use the complex Lebesgue square-integrable spaces and the reciprocal kernel with the positive shift minus the imaginary unit times the sum of the two coordinates. The Lean kernel uses indicators for zero extension.",
+          "hypotheses": "The shift is positive and the shorter length is finite and nonnegative. Each finite longer length is at least the shorter length, and the alternative is the positive half-line.",
+          "reviewer": "site-review-Wl9cPTzIx5BXyADbLkV7KTNJl_NJgJ5F27Cn_gUfxeA",
+          "scope": "The bound applies to the actual half-line operator as well as finite corners. Convergence along truncations, the thin-side expansion, and the normalization of a physical endpoint cut have their own source clauses and table entries.",
+          "source_statement": "The first checklist item in issue 10057 asks for the uniform bounded difference, explicitly including the half-line with shorter side finite. The written answer states the trace-class and logarithmic conclusions together."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its kernel, representation, and variational trace norm internally. The written proof uses trace-class rank-one integration, the positive Carleman square, and a compression and tail estimate.",
+        "domains": "Take Lebesgue measure on the real line, complex scalar coefficients, a strictly positive real shift, a finite nonnegative shorter length, and either a finite longer length or the positive half-line.",
+        "evidence": {
+          "audit_sha256": "c4b72baa62a7b5860b3afb98e7109a34448a8cccbb83f2a33cd969a3b16f33fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "353cad9f8076252f9cbd30668924af485adcd3ddfef5a5c626eb7c65eae588da"
+        },
+        "nonvacuity": "A positive shift with two unequal positive finite lengths is an admissible choice. Each rectangle must have a representing bounded operator paired against all square-integrable test vectors and a bounded set of trace sums.",
+        "preparer": "site-publication-40fda8d964c50f23fb78d857618116c2be31ec5a",
+        "reviewer": "site-review-Wl9cPTzIx5BXyADbLkV7KTNJl_NJgJ5F27Cn_gUfxeA",
+        "source_sha256": "eacf06da377cc49e5ae5f0e37d64447aef4b604c89bd677ac841e84181e83c28",
+        "target_digest": "41544e8ec14c9c535c3d72076bc1190ba01aa41189105d572b367823c6104174"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "40fda8d964c50f23fb78d857618116c2be31ec5a",
         "sha256": "eacf06da377cc49e5ae5f0e37d64447aef4b604c89bd677ac841e84181e83c28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41544e8ec14c9c535c3d72076bc1190ba01aa41189105d572b367823c6104174"
     }
   }
