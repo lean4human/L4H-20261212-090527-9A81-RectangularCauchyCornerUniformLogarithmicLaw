@@ -31,11 +31,11 @@
         "locator": "First checklist item, uniform bounded difference for unequal sides. 核对清单第一项，长短边不等时的一致有界差。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the proof subsections on dilation and transpose, the rotated integral, and square compression. The comparison and tail bounds give the stated uniform constant. loning 在同一议题的后续评论中给出了书面证明。定理及证明中的伸缩与转置、旋转积分、方形与压缩三节。方形比较与尾项估计给出所列一致常数。",
-        "revision": "40fda8d964c50f23fb78d857618116c2be31ec5a",
-        "sha256": "eacf06da377cc49e5ae5f0e37d64447aef4b604c89bd677ac841e84181e83c28"
+        "revision": "adf72eb386c6723fb52885713bdd4d80714a73c2",
+        "sha256": "932555e83bc9b8649de38115ca4a05f54fb122ba70e96e7cc67176f18a4079da"
       },
       "state": "preparing",
-      "target_digest": "41544e8ec14c9c535c3d72076bc1190ba01aa41189105d572b367823c6104174"
+      "target_digest": "61afdddba015aba47bdf3879e822313a37879a03cf2b0241938a6539afb3cbd2"
     }
   }
 }
