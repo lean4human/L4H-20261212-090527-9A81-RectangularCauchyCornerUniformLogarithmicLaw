@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a>0$ and $L,R\\in[0,\\infty]$ with $m=\\min(L,R)<\\infty$ and $M=\\max(L,R)$.",
+      "id": "domain",
+      "lean_fragment": "def cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use complex Lebesgue $L^2$ spaces on the open intervals, with $L^2(0,0)=\\{0\\}$.",
+      "id": "spaces-and-pairing",
+      "lean_fragment": "noncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_{a,L,R}\\colon L^2(0,R)\\to L^2(0,L)$ be the integral operator with kernel $[a-i(u+v)]^{-1}$. Write $\\|\\cdot\\|_1$ for the full trace norm. The kernel may be extended by zero to the full real line.",
+      "id": "kernel",
+      "lean_fragment": "noncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\|\\cdot\\|_1$ for the full trace norm.",
+      "id": "full-trace-norm",
+      "lean_fragment": "def cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the corner is trace class",
+      "id": "trace-class",
+      "lean_fragment": "      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a m long shortOutput) T ∧\n          cauchyIsTraceClass T ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the corner is trace class and that there is an absolute constant $C\\ge 0$ such that\n$$\\left|\\|C_{a,L,R}\\|_1-\\tfrac12\\log(1+2m/a)\\right|\\le C$$\nuniformly in the shift and both side lengths, including $M=\\infty$.",
+      "id": "uniform-logarithmic-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧\n    ∀ (a m : ℝ) (long : Option ℝ) (shortOutput : Bool),\n      0 < a → 0 ≤ m → cauchyLengthAtLeast m long →\n      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a m long shortOutput) T ∧\n          cauchyIsTraceClass T ∧\n          |cauchyFullTraceNorm T - (1 / 2) * Real.log (1 + 2 * m / a)| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-adf72eb386c6723fb52885713bdd4d80714a73c2",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a trace-class integral operator and a universal bound on the absolute difference from one half of the natural logarithm of one plus twice the ratio of the shorter length to the shift. It covers both orientations and a longer side that extends along the entire positive half-line.",
+      "credit": "The GitHub author loning posed the uniform bound in the first checklist item of Trureturing Books issue 10057 in 2026. The same author later gave the written proof in the issue thread using square comparison and a bound uniform in the longer side.",
+      "motivation": "A cut at a true cell edge removes a rectangular Cauchy corner. The logarithmic law controls its full trace norm through the shorter length relative to the positive shift, with an absolute additive error uniform in the longer side.",
+      "statement": "Prove that the corner is trace class and that there is an absolute constant $C\\ge 0$ such that\n$$\\left|\\|C_{a,L,R}\\|_1-\\tfrac12\\log(1+2m/a)\\right|\\le C$$\nuniformly in the shift and both side lengths, including $M=\\infty$.",
+      "title": "Uniform logarithmic trace-norm law for rectangular Cauchy corners"
+    },
+    "zh": {
+      "contribution": "目标要求该积分算子属于迹类，并以一个绝对常数控制完整迹范数与参考值的绝对差。参考值是短边与移位之比先乘二再加一，取自然对数后除以二。结论涵盖两个输入输出方向以及长边为正半直线的情形。",
+      "credit": "loning 于二〇二六年在 Trureturing Books 第一万零五十七号议题的核对清单第一项提出一致有界差问题，随后在同一议题用方形比较和长边尾部的一致估计给出书面证明。",
+      "motivation": "在真实胞元边界切分时会删除一个矩形柯西角算子。对数律以短边与正移位之比控制其完整迹范数，加性误差对长边长度一致有界。",
+      "statement": "证明该角算子属于迹类，且存在绝对常数 $C\\ge 0$，使\n$$\\left|\\|C_{a,L,R}\\|_1-\\tfrac12\\log(1+2m/a)\\right|\\le C$$\n对移位和两条边长一致成立，包括 $M=\\infty$。",
+      "title": "矩形柯西角算子的迹范数一致对数律"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090527-9A81-RectangularCauchyCornerUniformLogarithmicLaw",
+  "review_scope": {
+    "boundary_cases": "An empty short interval gives the zero operator, equal positive lengths give the common square, and either interval can be the positive half-line when the other has finite length.",
+    "correspondence": {
+      "conclusion": "One nonnegative real constant bounds the absolute deviation of the full trace norm from the prescribed natural logarithm for every permitted corner, with a trace-class operator representing each such kernel.",
+      "correspondence": "The shorter real length, optional longer real length, and orientation Boolean encode the original ordered side pair. The matrix coefficient identity and finite orthonormal sums express the zero-extended operator and its full trace norm.",
+      "definitions": "Both texts use the complex Lebesgue square-integrable spaces and the reciprocal kernel with the positive shift minus the imaginary unit times the sum of the two coordinates. The Lean kernel uses indicators for zero extension.",
+      "hypotheses": "The shift is positive and the shorter length is finite and nonnegative. Each finite longer length is at least the shorter length, and the alternative is the positive half-line.",
+      "reviewer": "site-review-gppPRa4fJ99EUaqKw17y880xNkiPN_T4agrQ36RF18w",
+      "scope": "This proposition includes the bound on the actual half-line operator alongside every finite corner. The source inventory ties finite-truncation convergence, the thin-side questions and endpoint normalization to their distinct registered statements.",
+      "source_statement": "The first checklist item in issue 10057 asks for the uniform bounded difference, explicitly including the half-line with shorter side finite. The written answer states the trace-class and logarithmic conclusions together."
+    },
+    "dependencies": "The frozen target imports Mathlib for the complex Lebesgue spaces, integrals and the real supremum. The written proof uses trace-class rank-one integration, the positive Carleman square, projection compression and a long-side tail estimate.",
+    "domains": "Take Lebesgue measure on the real line, complex scalar coefficients, a strictly positive real shift, a finite nonnegative shorter length, and either a finite longer length or the positive half-line.",
+    "nonvacuity": "A positive shift with two unequal positive finite lengths is an admissible choice. Each rectangle must have a representing bounded operator paired against all square-integrable test vectors and a bounded set of trace sums.",
+    "preparer": "site-publication-adf72eb386c6723fb52885713bdd4d80714a73c2",
+    "reviewer": "site-review-gppPRa4fJ99EUaqKw17y880xNkiPN_T4agrQ36RF18w",
+    "source_sha256": "932555e83bc9b8649de38115ca4a05f54fb122ba70e96e7cc67176f18a4079da",
+    "target_digest": "61afdddba015aba47bdf3879e822313a37879a03cf2b0241938a6539afb3cbd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "First checklist item, uniform bounded difference for unequal sides. 核对清单第一项，长短边不等时的一致有界差。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the proof subsections on dilation and transpose, the rotated integral, and square compression. The comparison and tail bounds give the stated uniform constant. loning 在同一议题的后续评论中给出了书面证明。定理及证明中的伸缩与转置、旋转积分、方形与压缩三节。方形比较与尾项估计给出所列一致常数。",
+    "revision": "adf72eb386c6723fb52885713bdd4d80714a73c2",
+    "sha256": "932555e83bc9b8649de38115ca4a05f54fb122ba70e96e7cc67176f18a4079da"
+  },
+  "source_digest": "932555e83bc9b8649de38115ca4a05f54fb122ba70e96e7cc67176f18a4079da",
+  "sources": {
+    "README.md": {
+      "sha256": "932555e83bc9b8649de38115ca4a05f54fb122ba70e96e7cc67176f18a4079da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nnoncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧\n    ∀ (a m : ℝ) (long : Option ℝ) (shortOutput : Bool),\n      0 < a → 0 ≤ m → cauchyLengthAtLeast m long →\n      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a m long shortOutput) T ∧\n          cauchyIsTraceClass T ∧\n          |cauchyFullTraceNorm T - (1 / 2) * Real.log (1 + 2 * m / a)| ≤ C\n",
+    "state": "preparing",
+    "target_digest": "61afdddba015aba47bdf3879e822313a37879a03cf2b0241938a6539afb3cbd2"
+  },
+  "target_id": "proposition"
+}
